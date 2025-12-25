@@ -1,0 +1,11 @@
+Options +FollowSymLinks
+RewriteEngine On
+RewriteBase /
+
+# 1. Force external redirect from /page.html to /page (Good for SEO)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^.]+)\.html [NC]
+RewriteRule ^(.*)\.html$ /$1 [R=301,L]
+
+# 2. Internally rewrite the clean URL to find the actual .html file
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^\.]+)$ $1.html [L]
